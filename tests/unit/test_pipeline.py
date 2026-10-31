@@ -148,7 +148,17 @@ class PipelineTests(unittest.TestCase):
     def test_correction_prevents_stale_release(self):
         state, _ = self.export(self.state())
         corrected = apply_feedback(feedback(), state)
-        with self.assertRaisesRegex(ValueError, "superseded_release_record"):
+        with self.assertRaisesRegex(ValueError, "revoked_release"):
+            check_release("fixture-v1", corrected, directory=self.root / "fixture-v1")
+
+    def test_correction_invalidates_existing_descendants(self):
+        state = self.state([record(split="train"), record("child", parent_record_ids=["a"],
+                            content={"observation": "derived", "power": 7}, modality="structured")])
+        state, _ = self.export(state)
+        corrected = apply_feedback(feedback(), state)
+        self.assertIn("child", corrected["invalidated"])
+        self.assertNotIn("child", corrected["selected"])
+        with self.assertRaisesRegex(ValueError, "revoked_release"):
             check_release("fixture-v1", corrected, directory=self.root / "fixture-v1")
 
     def test_export_hash_and_fnd01(self):

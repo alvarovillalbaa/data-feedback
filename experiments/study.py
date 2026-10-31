@@ -127,7 +127,7 @@ def summarize(rows, bootstrap=2000):
         differences = [a[w]["accuracy"] - b[w]["accuracy"] for w in sorted(a)]
         rng = random.Random(772)
         draws = sorted(statistics.mean(rng.choices(differences, k=len(differences))) for _ in range(bootstrap))
-        result[candidate]["comparison"] = {"control": control, "paired_accuracy_difference": statistics.mean(differences),
+        result[candidate].setdefault("comparisons", {})[control] = {"control": control, "paired_accuracy_difference": statistics.mean(differences),
             "world_cluster_interval_95": [draws[int(bootstrap * 0.025)], draws[int(bootstrap * 0.975) - 1]],
             "bootstrap_draws": bootstrap}
     return result

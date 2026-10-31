@@ -56,7 +56,7 @@ def ingest(source_manifest, *, root, revision):
     identifier(revision)
     state = {"version": "0.1.0", "revision": revision, "sources": {}, "records": {},
              "quarantine": [], "selected": [], "history": [], "exports": {},
-             "withdrawn": [], "superseded": {}, "feedback_ids": []}
+             "withdrawn": [], "invalidated": [], "superseded": {}, "feedback_ids": []}
     seen = set()
     for source in source_manifest["sources"]:
         sid = identifier(source["source_id"])
@@ -255,6 +255,7 @@ def audit(state, exposures=None):
     active = set(state["selected"])
     require(not active.intersection(state["withdrawn"]), "withdrawn_selected")
     require(not active.intersection(state["superseded"]), "superseded_selected")
+    require(not active.intersection(state["invalidated"]), "invalidated_selected")
     return {"accepted_records": len(state["records"]), "selected_records": len(active),
             "quarantined_records": len(state["quarantine"]), "groups": len(partitions),
             "known_family_leaks": 0, "semantic_contamination_unknown": True}
@@ -312,13 +313,26 @@ def apply_feedback(feedback_version, state):
             require(isinstance(content, (str, dict, list)) and not sensitive(str(content)), "sensitive_feedback_content")
             new_id = identifier(item["replacement_record_id"])
             require(new_id not in state["records"], "duplicate_replacement_id")
+            affected = {target}
+            while True:
+                expanded = affected | {rid for rid, record in state["records"].items()
+                                       if affected.intersection(record["parent_record_ids"])}
+                if expanded == affected:
+                    break
+                affected = expanded
+            # Existing descendants were computed from the old content. They must
+            # be rebuilt explicitly; the new correction itself inherits lineage.
+            state["invalidated"] = sorted(set(state["invalidated"]) | (affected - {target}))
+            for export in state["exports"].values():
+                if affected.intersection(export["record_dependencies"]):
+                    export["status"] = "revoked"
             child = deepcopy(r)
             child.update(record_id=new_id, content=content, content_hash=digest(content), parent_record_ids=[target])
             child["transformations"].append({"operation": "correction", "feedback_id": fid,
                                              "revision": state["revision"], "input_hash": r["content_hash"]})
             state["records"][new_id] = child
             state["superseded"][target] = new_id
-            state["selected"].remove(target)
+            state["selected"] = [rid for rid in state["selected"] if rid not in affected]
             state["selected"].append(new_id)
         state["feedback_ids"].append(fid)
     state = split(state, state["grouping_policy"])
