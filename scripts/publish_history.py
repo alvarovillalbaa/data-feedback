@@ -20,14 +20,14 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def api(endpoint, payload=None):
-    cmd = ["gh", "api", "repos/" + REPO + "/" + endpoint]
+def api(endpoint, payload=None, method="POST"):
+    cmd = ["gh", "api", "repos/" + REPO + ("/" + endpoint if endpoint else "")]
     if payload is None:
         return json.loads(subprocess.check_output(cmd, text=True))
     with tempfile.TemporaryDirectory(prefix="ai03-github-") as temp:
         path = Path(temp) / "request.json"
         path.write_text(json.dumps(payload))
-        return json.loads(subprocess.check_output([*cmd, "--method", "POST", "--input", str(path)], text=True))
+        return json.loads(subprocess.check_output([*cmd, "--method", method, "--input", str(path)], text=True))
 
 
 def main():
@@ -69,7 +69,7 @@ def main():
                                     "tree": tree, "parents": [parent]})["sha"]
         if not mapping["mappings"]:
             # New commit descends from the private repository's bootstrap commit.
-            api("git/refs/heads/main", {"sha": remote, "force": False})
+            api("git/refs/heads/main", {"sha": remote, "force": False}, method="PATCH")
             api("git/refs", {"ref": "refs/heads/ai03/offline-curation", "sha": remote})
         else:
             # The Git refs update endpoint uses PATCH rather than POST.
