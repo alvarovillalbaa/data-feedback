@@ -19,10 +19,10 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     sys.path[:0] = [str(root / "src"), str(args.contracts_src), str(args.site_packages), str(root)]
-    def denied(*args, **kwargs):
-        raise RuntimeError("network_disabled_in_source_verification")
-    socket.socket = denied
-    socket.create_connection = denied
+    def deny_network(event, args):
+        if event in ("socket.__new__", "socket.connect", "socket.getaddrinfo"):
+            raise RuntimeError("network_disabled_in_source_verification")
+    sys.addaudithook(deny_network)
     import data_feedback
     assert Path(data_feedback.__file__).is_relative_to(root)
     suite = unittest.defaultTestLoader.discover(str(root / "tests/unit"))
@@ -52,6 +52,11 @@ def main():
         for query in queries:
             assert query["expected"] % query["x"] == 0
             assert 2 <= query["expected"] // query["x"] <= 19
+    for path in root.glob("results/*/*-artifact.json"):
+        artifact = read(path)
+        assert not validate(artifact, "artifact", root=path.parent)
+        assert not verify_payloads(artifact, root=path.parent)
+        envelopes += 1
     from data_feedback.cli import main as cli
     with tempfile.TemporaryDirectory(prefix="ai03-isolated-cli-") as temp:
         output = Path(temp) / "output"
