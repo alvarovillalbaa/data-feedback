@@ -1,0 +1,22 @@
+{
+  "version": "ai03-study-v1",
+  "population": "Invented worlds of 10 engineering multiplier rules; independent seeded worlds, correlated queries within worlds",
+  "pilot_worlds": [101, 102, 103, 104, 105, 106, 107, 108],
+  "main_worlds": [501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540],
+  "primary_endpoint": "held-out query exact answer correctness; missing answers count incorrect",
+  "primary_comparison": "family-quality minus random-size-family-quality, paired by world",
+  "minimum_useful_effect": 0.1,
+  "rare_case_promotion_floor": "candidate rare accuracy no worse than size-matched control minus .05",
+  "secondary_comparisons": ["review mixed structured versus random structured", "mixed structured versus preference", "equal simulated total effort quality versus random"],
+  "multiplicity": "Only H1 is primary; H2/H3 and all other comparisons descriptive and exploratory",
+  "resource_ceiling": "8 pilot plus 40 main worlds; 21 arms per world; no models, paid calls or training",
+  "stopping": "Execute every scheduled world; interruption preserves partial evidence and prohibits completion until resumed",
+  "failures": "Record a failed run rather than exclude its queries; no post-outcome exclusion",
+  "heldout": "Query source/entity IDs are disjoint from source documents. Abstract rule identities intentionally transfer. Query truth is oracle-only and absent from review selection and retrieval corpus.",
+  "feedback": "Known-probability Bernoulli policies share a fixed p=.25 random audit. Independent selection stream uses p<=.45 with N*30 simulated seconds as a common hard ceiling; actual selected counts/costs vary and are reported. Structured/preference labels use exactly the same selections and effort.",
+  "effort": "All reviewer seconds are simulated at 30 seconds/record. Curation cost comparison reserves 1,200 simulated seconds/world: quality inspection 5 seconds/source row, storage 20 seconds/retained row; random spends the full ceiling on storage. Unused capacity is not claimed spent.",
+  "uncertainty": "2,000 paired bootstrap resamples of independent worlds, seed 772; no row-wise independence claim",
+  "rights": "Only authored synthetic fixtures; research and redistribution allowed. No source paper text or external corpus redistributed.",
+  "review": "rule-generated exact arithmetic references, no human labels, time savings or labor claims",
+  "extension": "Real corpus, human review, cross-domain transfer, training and downstream portfolio adapters remain separate evidence tracks. H3 across domains cannot be established by this toy retrieval study."
+}

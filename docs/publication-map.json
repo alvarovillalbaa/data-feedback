@@ -1,0 +1,51 @@
+{
+  "repository": "alvarovillalbaa/data-feedback",
+  "visibility": "private",
+  "pr_url": "https://github.com/alvarovillalbaa/data-feedback/pull/1",
+  "transport": "GitHub connector Git Data API; Git DNS and direct API transport unavailable for publication",
+  "git_object_hash_algorithm": "sha1",
+  "payload_hash_algorithm": "sha256",
+  "mappings": [
+    {
+      "local_commit": "8a27c2c291464f177b21041c43a8ac67283552f9",
+      "remote_commit": "0ce5d9a33e01de3938c828d097d8ea5baa9d9408",
+      "tree_sha": "2b0f2a837dfe4de7364e08f944c9082fbf051329"
+    },
+    {
+      "local_commit": "ea2ee87cd7072b9f349f0bab97217ba774780ec5",
+      "remote_commit": "ddd616f223830fbd4a775966c52285cb42a741d3",
+      "tree_sha": "9dc0aa48ecc5bda6e2998e611588989a51c3682c"
+    },
+    {
+      "local_commit": "7ea02c0eba3587288e6edcbfda84fd63daf66358",
+      "remote_commit": "f8647eec12c7a9aebc8131473d621e7ae3015e45",
+      "tree_sha": "cbfd209d81395933921e12d71b60427a9a0b1aef"
+    },
+    {
+      "local_commit": "ff43a0209e7d1f676300014a28f06b7d9bac1278",
+      "remote_commit": "aedbe8e0f87c5fafe2f31203483e1af2646b5a94",
+      "tree_sha": "eb18be6230ceee669c73a77d8b61c2d13d572141"
+    },
+    {
+      "local_commit": "57ac78384cf401dbc9a5ea7b6e70bf7cd6fcba92",
+      "remote_commit": "644bcfbb6cc5f4ebba801b336d4b050f6f04e058",
+      "tree_sha": "04fe96ad71b48293ba8144879fc0e8d8f6fe3ba6"
+    },
+    {
+      "local_commit": "436e41d4fc0f2242adb6b43a5861354c8cd5a55a",
+      "remote_commit": "8c6f1ee288f09dd2cfd87a870286a12185fb4069",
+      "tree_sha": "700bdf942fc2b4458570a142ec892916acd4c4a4"
+    },
+    {
+      "local_commit": "018941c2164ad78e83f693f9e2acd23e784ac247",
+      "remote_commit": "5295e84a02c698c308097ba36b57e5546aa89540",
+      "tree_sha": "3a1864b9ccc1a09dbc4f3102d776019a59c2e48e"
+    },
+    {
+      "local_commit": "50bc110b31878f3893fdddab446ff0c7a3c46a7e",
+      "remote_commit": "cfc0ff53d4e28a0e2ed887fed4b13f278b6cc64d",
+      "tree_sha": "a9c92dd501d63f9054baebdd6d9e84e9c840ef4c"
+    }
+  ],
+  "scope": "Every mapped remote commit has exactly the original local Git tree. Remote Git Data API commits have different parents/timestamps; original local revisions remain authoritative for frozen computation."
+}
