@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "spec": "AI-03",
+  "scope": "Offline curation software and bounded synthetic retrieval/feedback research; policy promotion rejected",
+  "state": "complete",
+  "repository": "alvarovillalbaa/data-feedback",
+  "visibility": "private",
+  "pr_url": "https://github.com/alvarovillalbaa/data-feedback/pull/1",
+  "pr_state": "closed",
+  "merged": true,
+  "merged_at": "2026-10-31T17:28:39Z",
+  "merge_sha": "7e4fe761106940ee560ff474e27644bdfb65a391",
+  "merged_head": "b1f8e6ea23f4e8fbb5a1d283221db10d4c44d5ec",
+  "audited_local_revision": "a0e5866bc5fc06a5e03f1a918df7b639753a20c5",
+  "merged_tree": "414befb04790df07749858b9f6db404bf6cbe498",
+  "source_tree_identity": "PASS",
+  "proof": {
+    "unit_tests": 25,
+    "corrected_pilot_query_rows": 3360,
+    "final_query_rows": 16800,
+    "fnd01_envelopes": 62,
+    "gitless_source_export": "PASS",
+    "cli": "PASS",
+    "network_during_source_check": "disabled",
+    "temporary_verification_resources_removed": true,
+    "diff_check": "PASS"
+  },
+  "limits": {
+    "fresh_installation": false,
+    "hosted_ci": false,
+    "real_corpus": false,
+    "human_review": false,
+    "training_effect": false,
+    "physical_or_product_readiness": false,
+    "automatic_github_reviews": "Started by repository integration; not required as a merge gate, not claimed complete"
+  },
+  "synthetic_policy_promotion": "FAIL: rare accuracy 0% versus 20% in matched random control; preserve negative finding",
+  "local_history": "Original local commits retained on ai03/offline-curation; remote commit IDs differ with exact mapped trees. No resets, stashes, forced updates or shared-checkout changes.",
+  "publication_residue": "Task-owned request files removed after confirming no open handles; source and receipts retained."
+}
