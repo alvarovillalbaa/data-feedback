@@ -1,5 +1,9 @@
 # Data and feedback
 
+<!-- project-family:start -->
+> **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** AI
+<!-- project-family:end -->
+
 Last updated: 2026-10-31
 
 AI-03 supplies an offline curation library and CLI: explicit source admission,
