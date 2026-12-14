@@ -1,0 +1,9 @@
+{
+  "baseline": "data-feedback/0.1.0 frozen ai03-study-v1",
+  "modules": {
+    "data_feedback": {"path": "src/data_feedback/__init__.py", "sha256": "11f3d47415a81b255c7477f663167051b067861b6117efed27caf66d784416f3"},
+    "data_feedback.io": {"path": "src/data_feedback/io.py", "sha256": "b64efc4d69e2cd3ec815fd8376e4f92ef101a484d12d67c8cf901602bbe7a968"},
+    "data_feedback.pipeline": {"path": "src/data_feedback/pipeline.py", "sha256": "a01649d41f456ce6c26cf6eeee287c063653bfb1d767272696df7d849ea88cc8"},
+    "data_feedback.releases": {"path": "src/data_feedback/releases.py", "sha256": "5a4b4c28e7f6125fa53e125eaf9aefb266fc2c01cf2305455b76db93744920cc"}
+  }
+}
