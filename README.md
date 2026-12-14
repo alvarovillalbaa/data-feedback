@@ -4,7 +4,7 @@
 > **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** AI
 <!-- project-family:end -->
 
-Last updated: 2026-10-31
+Last updated: 2026-11-16
 
 AI-03 supplies an offline curation library and CLI: explicit source admission,
 exact and estimated near duplicates, family-aware splits, review exports,
@@ -33,3 +33,9 @@ including random size controls, harmful filtering and simulated feedback. Its
 results concern that bounded retrieval task. They cannot establish model-training
 effects, real reviewer savings, sensitive-data absence or product readiness.
 See [release evidence](docs/release.md) and [research report](reports/research.md).
+
+The additive [temporal split successor](docs/temporal-split-v1.md) corrects the
+prior-assignment bypass of a declared time cutoff. It preserves existing
+test/development holdouts, refuses conflicting prior use, and rechecks complete
+identity groups at exposure, feedback and release boundaries. The original
+frozen source and study outcomes remain available unchanged.

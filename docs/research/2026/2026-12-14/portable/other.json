@@ -1,0 +1,101 @@
+[
+  {
+    "source": "successors/temporal-split-v1/verification.json",
+    "original_sha256": "3ecc3b57fb179715f851c5ae5bc0e64b6d3990267ab4ce88a456598236bbf973",
+    "content": {
+      "checks": [
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=successors/temporal-split-v1/src:src:../research-contracts/src {python312} -m unittest discover -s successors/temporal-split-v1/tests",
+          "name": "focused-tests",
+          "status": "PASS",
+          "tests": 11
+        },
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:../research-contracts/src {python312} -m unittest discover -s tests/unit",
+          "name": "original-unit-tests",
+          "status": "PASS",
+          "tests": 25
+        },
+        {
+          "completed_cases": 22,
+          "expected_denials": 15,
+          "failed_cases": 0,
+          "name": "source-bound-diagnostics",
+          "scheduled_cases": 22,
+          "status": "PASS"
+        },
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:../research-contracts/src {python312} successors/temporal-split-v1/scripts/diagnostics.py replay",
+          "comparison": "Complete results JSON value equality",
+          "name": "exact-diagnostic-replay",
+          "status": "PASS"
+        },
+        {
+          "fixed_baseline_manifest_sha256": "d9ad9a43a91dc74200559aa14e7295dd5b7d2849dc3016772ef7abed2b0f0166",
+          "name": "public-owner-source-binding",
+          "no_cutoff_delegation_guarded": true,
+          "pinned_modules": 4,
+          "refusal_tests": [
+            "binding manifest changed",
+            "imported owner origin changed",
+            "actual owner source bytes changed"
+          ],
+          "status": "PASS"
+        },
+        {
+          "bound_primary_evidence": "pilot/main ledger,analysis,provenance hashes in successor freeze; no writes",
+          "name": "original-freeze-and-primary-outcomes",
+          "original_freeze_sha256": "6159d5547569544d0e28326d5f3e4f571c05b6d45b586e60ef36d1b61bf0e956",
+          "original_frozen_files": 9,
+          "source_inventory_unchanged": true,
+          "status": "PASS"
+        },
+        {
+          "all_no_cutoff_check_release_outputs_equal": true,
+          "artifact_envelopes": 2,
+          "dataset_releases": 56,
+          "limits": "Includes retained superseded pilot evidence; not additional independent worlds",
+          "name": "read-only-original-release-and-artifact-validation",
+          "status": "PASS",
+          "writes": 0
+        },
+        {
+          "name": "git-diff-check-and-new-text-whitespace",
+          "status": "PASS"
+        },
+        {
+          "dependency_installs": 0,
+          "historical_receipts_not_reused_as_current_proof": true,
+          "measured_free_gib_rounded": 4.1,
+          "name": "source-export-and-full-original-study-replay",
+          "preflight_command": "python3 '{storage_guard}' preflight --need-gib 0.02",
+          "preflight_exit_code": 2,
+          "reason": "Would create temporary source/replay copies after current-turn export Storage Guard refusal",
+          "required_including_reserve_gib_rounded": 30.0,
+          "source_export_copies": 0,
+          "status": "NOT_RUN_STORAGE_GUARD"
+        }
+      ],
+      "development_failures_preserved": [
+        "First pre-freeze focused runner had7assertion failures because tests expected the old holdout_exposure message rather than the earlier structured temporal denial. Expected denial reasons were corrected; guards were already refusing.11focused tests pass before recording.",
+        "Root pre-freeze review required public owner module origin/byte pinning beyond the runner freeze. Added fixed-hash baseline manifest and refusal tests before first freeze/outcomes."
+      ],
+      "evidence": {
+        "baseline.json": "d9ad9a43a91dc74200559aa14e7295dd5b7d2849dc3016772ef7abed2b0f0166",
+        "freeze.json": "8024e6ef24d732c48fb77711e4df0ed1f2de91ace6d9cc1c6b03995c0f7fa8cf",
+        "protocol.json": "b44c643b2b94a59c95577601d3e831db227a657fada141dbff06de79d01bfa4d",
+        "receipt.json": "d54f40446d5b271faf0d1d79219a25fa993821026b91fb9f8a5a1e10985e8c32",
+        "results.json": "bf38a531fd85ca6db3e2925f975295d0e95a1e280f1669d413612f89aa968979"
+      },
+      "limits": [
+        "Authored synthetic correctness diagnostics only; no new downstream study, corpus, training, provider or human effort effect.",
+        "Counterfactual removed split labels demonstrate routing, not an untouched empirical holdout. Known exposure ledger/inputs must be caller-protected; unknown external/semantic use remains unproven.",
+        "No cutoff changes to original frozen study; its downstream estimates and failed-promotion conclusion remain unchanged.",
+        "Current source export/full old numerical replay not run under failed reserve. Existing interpreter/dependencies reused read-only."
+      ],
+      "recorded_at": "2026-11-16T20:46:45.950926+00:00",
+      "status": "IN_PLACE_DIAGNOSTICS_PASS_EXPORT_PENDING_STORAGE",
+      "version": "ai03-temporal-split/1.0.0"
+    }
+  }
+]
