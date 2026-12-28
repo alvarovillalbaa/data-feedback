@@ -34,7 +34,9 @@ results concern that bounded retrieval task. They cannot establish model-trainin
 effects, real reviewer savings, sensitive-data absence or product readiness.
 See [release evidence](docs/release.md) and [research report](reports/research.md).
 
-The additive [temporal split successor](docs/temporal-split-v1.md) corrects the
+Use the [known holdout exposure checks](successors/temporal-split-v1.1/README.md)
+for new temporal splits and release checks. The archived
+[temporal split successor](docs/temporal-split-v1.md) corrects the
 prior-assignment bypass of a declared time cutoff. It preserves existing
 test/development holdouts, refuses conflicting prior use, and rechecks complete
 identity groups at exposure, feedback and release boundaries. The original

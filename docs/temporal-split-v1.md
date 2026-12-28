@@ -2,6 +2,10 @@
 
 Status: `ai03-temporal-split/1.0.0` recorded and replayed, 2026-11-16.
 
+Use the [v1.1 exposure checks](../successors/temporal-split-v1.1/README.md) for
+new splits and releases. Changed exposure behavior lives in v1.1. This page
+describes the archived study.
+
 The original `pipeline.split()` resolves a preassigned split before checking
 `test_after`. On the existing fixture, all 50 records have event time
 `2026-01-01T00:00:00Z` and a prior `train` assignment. A cutoff of
