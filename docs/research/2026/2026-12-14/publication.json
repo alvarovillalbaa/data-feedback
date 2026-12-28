@@ -1,0 +1,12 @@
+{
+  "scope": "Local source comparison. No assertion of physical validation or a complete independent historical replay.",
+  "remote_base": "749562fb8816f958a7cf898049593d9f0ee1ca4b",
+  "local_parent": "3d208d4ad8f4ab9a7a5a02faa00a86d23c753296",
+  "review": "Retain authored methods, protocols and evidence. External source bodies require documented reuse. Exclude machine-specific content. Keep failed attempts. Original frozen receipts remain at their historical paths.",
+  "omissions": {
+    "successors/temporal-split-v1/verification.json": {
+      "sha256": "3ecc3b57fb179715f851c5ae5bc0e64b6d3990267ab4ce88a456598236bbf973",
+      "reason": "host or secret pattern"
+    }
+  }
+}
