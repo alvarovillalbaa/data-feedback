@@ -9,7 +9,7 @@ Last updated: 2026-11-16
 AI-03 supplies an offline curation library and CLI: explicit source admission,
 exact and estimated near duplicates, family-aware splits, review exports,
 versioned corrections, withdrawal impact and FND-01 dataset releases.
-Read [the supplied spec](docs/sources/AI-03-data-feedback.md) and
+Read [the supplied spec](docs/provenance/AI-03-data-feedback.md) and
 [the API contract](docs/references/api.md). No service, provider or training
 runner is required. Python 3.11+ and research-contracts 0.1.0 are required.
 
@@ -41,3 +41,5 @@ prior-assignment bypass of a declared time cutoff. It preserves existing
 test/development holdouts, refuses conflicting prior use, and rechecks complete
 identity groups at exposure, feedback and release boundaries. The original
 frozen source and study outcomes remain available unchanged.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
