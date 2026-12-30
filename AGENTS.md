@@ -1,6 +1,6 @@
 # Working in data-feedback
 
-Implement AI-03 only. Read README.md and docs/sources/AI-03-data-feedback.md.
+Implement AI-03 only. Read README.md and docs/provenance/AI-03-data-feedback.md.
 FND-01 owns portable envelopes. This repository owns admission, lineage, grouping,
 correction and release eligibility; hashes do not grant rights or anonymize data.
 Use synthetic fixtures only until source rights and sensitive-field review pass.
