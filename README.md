@@ -13,6 +13,10 @@ Read [the supplied spec](docs/provenance/AI-03-data-feedback.md) and
 [the API contract](docs/references/api.md). No service, provider or training
 runner is required. Python 3.11+ and research-contracts 0.1.0 are required.
 
+The [training view contract](docs/references/training-views.md) adds an offline
+JSONL handoff for accepted demonstrations, preference pairs and verifiable
+tasks. It also locates affected adapter descendants after a source withdrawal.
+
 With research-contracts alongside this checkout, use:
 
 ```sh

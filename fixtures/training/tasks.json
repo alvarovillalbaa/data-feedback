@@ -1,0 +1,141 @@
+{
+  "records": [
+    {
+      "record_id": "sum",
+      "split": "train",
+      "source_family_id": "family-sum",
+      "entity_id": "entity-sum",
+      "session_id": "session-sum",
+      "parent_record_ids": [],
+      "event_time": "2026-12-26T00:00:00Z",
+      "modality": "text",
+      "sensitivity_review": "approved",
+      "sensitivity_tags": [],
+      "quality": 1,
+      "uncertainty": 0,
+      "content": {
+        "prompt": "How many tiles are there?",
+        "context": "There are 6 red and 3 green tiles.",
+        "view": "sft",
+        "gold": "9",
+        "review": {
+          "reviewer_type": "rule-generated",
+          "reviewer_id": "fixture-v1",
+          "rubric_version": "arithmetic-v1",
+          "status": "accepted"
+        }
+      }
+    },
+    {
+      "record_id": "order",
+      "split": "train",
+      "source_family_id": "family-order",
+      "entity_id": "entity-order",
+      "session_id": "session-order",
+      "parent_record_ids": [],
+      "event_time": "2026-12-26T00:00:00Z",
+      "modality": "text",
+      "sensitivity_review": "approved",
+      "sensitivity_tags": [],
+      "quality": 1,
+      "uncertainty": 0,
+      "content": {
+        "prompt": "Which stage follows firing?",
+        "context": "Stages are drying, firing, cooling.",
+        "view": "pairs",
+        "gold": "cooling",
+        "rejected": "drying",
+        "reason": "The rejected stage precedes firing.",
+        "review": {
+          "reviewer_type": "rule-generated",
+          "reviewer_id": "fixture-v1",
+          "rubric_version": "arithmetic-v1",
+          "status": "accepted"
+        }
+      }
+    },
+    {
+      "record_id": "distance",
+      "split": "train",
+      "source_family_id": "family-distance",
+      "entity_id": "entity-distance",
+      "session_id": "session-distance",
+      "parent_record_ids": [],
+      "event_time": "2026-12-26T00:00:00Z",
+      "modality": "text",
+      "sensitivity_review": "approved",
+      "sensitivity_tags": [],
+      "quality": 1,
+      "uncertainty": 0,
+      "content": {
+        "prompt": "Return the final displacement east in km.",
+        "context": "A route runs 8 km east then 5 km west.",
+        "view": "verifiable",
+        "verifier_id": "route-displacement",
+        "verifier_revision": "v1",
+        "review": {
+          "reviewer_type": "rule-generated",
+          "reviewer_id": "fixture-v1",
+          "rubric_version": "arithmetic-v1",
+          "status": "accepted"
+        }
+      }
+    },
+    {
+      "record_id": "dev-only",
+      "split": "development",
+      "source_family_id": "family-dev-only",
+      "entity_id": "entity-dev-only",
+      "session_id": "session-dev-only",
+      "parent_record_ids": [],
+      "event_time": "2026-12-26T00:00:00Z",
+      "modality": "text",
+      "sensitivity_review": "approved",
+      "sensitivity_tags": [],
+      "quality": 1,
+      "uncertainty": 0,
+      "content": {
+        "prompt": "Read its row count.",
+        "context": "A grid has seven rows.",
+        "gold": "7"
+      }
+    },
+    {
+      "record_id": "test-only",
+      "split": "test",
+      "source_family_id": "family-test-only",
+      "entity_id": "entity-test-only",
+      "session_id": "session-test-only",
+      "parent_record_ids": [],
+      "event_time": "2026-12-26T00:00:00Z",
+      "modality": "text",
+      "sensitivity_review": "approved",
+      "sensitivity_tags": [],
+      "quality": 1,
+      "uncertainty": 0,
+      "content": {
+        "prompt": "Select the second item.",
+        "context": "Acorns, birches and cedars form a list.",
+        "gold": "birches"
+      }
+    },
+    {
+      "record_id": "incoming",
+      "split": "feedback",
+      "source_family_id": "family-incoming",
+      "entity_id": "entity-incoming",
+      "session_id": "session-incoming",
+      "parent_record_ids": [],
+      "event_time": "2026-12-26T00:00:00Z",
+      "modality": "text",
+      "sensitivity_review": "approved",
+      "sensitivity_tags": [],
+      "quality": 1,
+      "uncertainty": 0,
+      "content": {
+        "prompt": "Name the object.",
+        "context": "A sample of chalk."
+      }
+    }
+  ]
+}

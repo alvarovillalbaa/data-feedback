@@ -1,0 +1,30 @@
+{
+  "schema": "data-feedback.tasks/v1",
+  "near_threshold": 0.8,
+  "exposures": {},
+  "sources": [
+    {
+      "source_id": "synthetic-v1",
+      "source_version": "v1",
+      "source_url": "urn:ai03:tasks:v1",
+      "acquisition_method": "authored example",
+      "acquired_at": "2026-12-26T00:00:00Z",
+      "license_ref": "urn:ai03:fixture-permission-v1",
+      "retention_policy": "retain as synthetic software fixture",
+      "rights": {
+        "status": "permission_confirmed",
+        "basis": "Authored synthetic examples for offline software checks",
+        "allowed_uses": [
+          "train",
+          "verify",
+          "evaluate",
+          "feedback"
+        ],
+        "redistribution": "allowed"
+      },
+      "sensitivity": "synthetic_only",
+      "path": "tasks.json",
+      "sha256": "016d1b73bd6d6d494eef3dbed773ad76808a4a24b372cf7b2d9e7608d7960141"
+    }
+  ]
+}
